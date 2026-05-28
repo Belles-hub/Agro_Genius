@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AgroGenius - O controle do clima na palma das suas mãos. Monitoramento inteligente com IA para sua lavoura via WhatsApp.">
+  <title>AgroGenius — Agrônomo Digital Inteligente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/Front_end/landing page/landing.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+</head>
+<body>
+
+  <!-- ====== HEADER / NAVBAR ====== -->
+  <header class="header" id="header">
+    <nav class="navbar container">
+      <a href="#" class="logo" id="logo">
+        <img src="/Front_end/IMGs/logoPNG.png" alt="logo" class="logo-icon">
+      </a>
+      <div class="nav-actions">
+        <a href="/Front_end/perfil/perfil.html"class="nav-link" id="nav-login">Perfil</a>
+        
+        <a href="/Front_end/CadastroPage/cadastro.html" class="btn btn-accent" id="nav-signup">Cadastra-se</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ====== HERO ====== -->
+  <section class="hero" id="hero">
+    <div class="hero-inner container">
+
+      <div class="hero-text">
+        <h1>O Controle do clima na palma das suas mãos</h1>
+        <p>
+          Nossa <strong class="highlight">IA</strong> utiliza dados de satélites climáticos e avisa
+          o momento exato de plantar, colher ou proteger sua lavoura
+          contra imprevistos via <strong class="highlight">WhatsApp</strong>.
+        </p>
+        <a href="/front_end/CadastroPage/cadastro.html" class="btn btn-primary" id="hero-cta">
+          <span>Criar Conta</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="hero-visual">
+        <!-- decorative blobs -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="glow-line"></div>
+        <img
+          src="/front_end/IMGs/celularPNG.png"
+          alt="App AgroGenius no WhatsApp"
+          class="phone-img"
+          loading="lazy"
+        >
+      </div>
+
+    </div>
+
+    <!-- wave divider -->
+    <div class="wave-divider">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,80 C360,140 720,0 1440,80 L1440,120 L0,120 Z" fill="#081f04"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ====== MONITORAMENTO ====== -->
+  <section class="monitoring" id="monitoramento">
+    <div class="container">
+
+      <span class="section-tag">Seu aliado climático</span>
+      <h2 class="section-title">Monitoramento da IA</h2>
+
+      <div class="map-wrapper">
+        <!-- tabs -->
+        <div class="map-tabs">
+          <button class="map-tab active" id="tab-satellite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10A15.3 15.3 0 0112 2z"/></svg>
+            Satélite
+          </button>
+          <button class="map-tab" id="tab-topografia">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l4-4 4 4 4-8 6 8"/></svg>
+            Topografia 3D
+          </button>
+          <button class="map-tab" id="tab-historico">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Histórico
+          </button>
+        </div>
+        <div class="map-card">
+
+          <div id="mapa"></div>
+
+          <!-- status bar -->
+          <div class="status-bar">
+            
+            <span class="status-label">Status da região</span>
+            <div class="status-group">
+              <div class="status-item">
+                <span class="status-dot dot-green"></span>
+                <span>Estável</span>
+              </div>
+              <div class="status-item">
+                <span class="status-dot dot-yellow"></span>
+                <span>Alerta</span>
+              </div>
+              <div class="status-item">
+                <span class="status-dot dot-red"></span>
+                <span>Crítico</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====== AÇÕES / FAQ ====== -->
+  <section class="actions" id="acoes">
+    <div class="container">
+
+      <span class="section-tag">Ações rápidas</span>
+      <h2 class="section-title">O que você pode fazer?</h2>
+
+      <div class="accordion-list">
+
+        <details class="accordion" id="acc-umidade">
+          <summary class="accordion-header">
+            <div class="accordion-icon icon-yellow">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>
+            </div>
+            <span>Informações sobre umidade do solo</span>
+            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="accordion-body">
+            <p>Acompanhe em tempo real a umidade do solo da sua propriedade com sensores inteligentes e dados de satélite. Receba alertas quando os níveis estiverem fora do ideal para cada tipo de cultura.</p>
+          </div>
+        </details>
+
+        <details class="accordion" id="acc-historico">
+          <summary class="accordion-header" id="abrir-historico">
+            <div class="accordion-icon icon-blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+            </div>
+            <span>Históricos Climáticos</span>
+            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="accordion-body">
+            <p>Acesse o histórico completo de dados climáticos da sua região: temperatura, precipitação, vento e muito mais. Visualize tendências e tome decisões baseadas em dados concretos.</p>
+          </div>
+        </details>
+
+        <details class="accordion" id="acc-duvidas">
+          <summary class="accordion-header">
+            <div class="accordion-icon icon-green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <span>Quadro de Dúvidas</span>
+            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="accordion-body">
+            <p>Tire suas dúvidas com nossa comunidade de agricultores e especialistas. Compartilhe experiências e aprenda com quem entende do campo.</p>
+          </div>
+        </details>
+
+        <details class="accordion" id="acc-whatsapp">
+          <summary class="accordion-header">
+            <div class="accordion-icon icon-whatsapp">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+            </div>
+            <span>Receba alertas e recomendações no WhatsApp</span>
+            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="accordion-body">
+            <p>Configure alertas personalizados e receba recomendações inteligentes diretamente no seu WhatsApp. A nossa IA analisa dados em tempo real e envia avisos sobre o melhor momento para cada ação na sua lavoura.</p>
+          </div>
+        </details>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====== BANNER CTA ====== -->
+  <section class="cta-banner" id="cta-banner">
+    <div class="cta-inner container">
+
+      <div class="cta-text">
+        <h2>Produza mais e gaste menos com o seu novo <span class="highlight">Agrônomo Digital</span></h2>
+        <p>Tenha acesso a tecnologia de ponta de análise climática, visão e Agro inteligência a um preço acessível.</p>
+        <a href="/Chat IA/chat_ia.html" class="btn btn-white" id="cta-access">
+          Acesse AgroGenius
+        </a>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="area-planta">
+    <div class="circulo-fundo"></div>
+    <div class="area-muda">
+  <div class="bola bola-1"></div>
+  <div class="bola bola-2"></div>
+
+  <img src="/Front_end/IMGs/plantinha.png" alt="Muda sendo plantada" class="img-muda">
+</div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer" id="footer">
+    <div class="footer-inner container">
+
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <img src="/Front_end/IMGs/logoPNG.png" alt="logo" class="logo-icon">
+          
+        </a>
+        <p class="footer-desc">Monitoramento ambiental inteligente para o agricultor moderno.</p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#hero">Início</a></li>
+            <li><a href="#acoes">Saiba mais</a></li>
+            <li><a href="#acoes">Dúvidas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="mailto:contato@agrogenius.com.br">contato@agrogenius.com.br</a></li>
+            <li><span>Brasil</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram" class="social-link" id="social-instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" aria-label="LinkedIn" class="social-link" id="social-linkedin">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="#" aria-label="WhatsApp" class="social-link" id="social-whatsapp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 AgroGenius. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="/Front_end/landing page/landing.js"></script>
+  <script src="/Front_end/Historico page/historico.js"></script>
+  <script src="/Front_end/QuadroDuvidasPage/duvidas.js"></script>
+  <script src="/Front_end/WhatsAppPage/whatsapp.js"></script>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="/Front_end/landing page/mapa.js"></script>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="./mapa.js"></script>
+</body>
+</html>

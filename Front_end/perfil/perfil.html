@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil • AgroGenius</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/Front_end/perfil/perfil.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <nav class="navbar container">
+
+      <a href="/Front_end/landing page/index.html" class="logo">
+        <img src="/Front_end/IMGs/logoPNG.png" alt="Logo" class="logo-icon">
+      </a>
+      <a href="/Front_end/landing page/index.html">
+      <div class="nav-actions">
+        <button class="btn btn-outline">Voltar</button>
+      </div>
+      </a>
+    </nav>
+  </header>
+
+  <!-- HERO PERFIL -->
+  <section class="profile-hero">
+
+    <div class="profile-bg-glow"></div>
+
+    <div class="container profile-container">
+
+      <!-- SIDEBAR -->
+      <aside class="profile-sidebar">
+
+        <div class="profile-card">
+
+          <div class="profile-photo-wrapper">
+            <img src="/Front_end/IMGs/Dog farmer.jpeg" alt="Usuário" class="profile-photo">
+            <button class="edit-photo">+</button>
+          </div>
+
+          <h2>João Pedro</h2>
+          <p class="profile-role">Agricultor Inteligente</p>
+
+          <div class="profile-badge">
+            <span></span>
+            Conta ativa
+          </div>
+
+          <div class="profile-stats">
+
+            <div class="stat-box">
+              <h3>12</h3>
+              <p>Alertas</p>
+            </div>
+
+            <div class="stat-box">
+              <h3>4</h3>
+              <p>Fazendas</p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </aside>
+
+      <!-- CONTEÚDO -->
+      <main class="profile-content">
+
+        <!-- CARD INFO -->
+        <section class="content-card">
+
+          <div class="card-header">
+            <div>
+              <span class="section-tag">Perfil</span>
+              <h2>Informações da Conta</h2>
+            </div>
+
+            <button class="btn btn-primary">
+              Salvar
+            </button>
+          </div>
+
+          <div class="form-grid">
+
+            <div class="input-group">
+              <label>Nome completo</label>
+              <input type="text" placeholder="João Pedro">
+            </div>
+
+            <div class="input-group">
+              <label>Email</label>
+              <input type="email" placeholder="Email">
+            </div>
+
+            <div class="input-group">
+              <label>Telefone</label>
+              <input type="text" placeholder="(88) 99999-9999">
+            </div>
+
+            <div class="input-group">
+              <label>Cidade</label>
+              <input type="text" placeholder="Tianguá - CE">
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- CARD ATIVIDADE -->
+        <section class="content-card">
+
+          <div class="card-header">
+            <div>
+              <span class="section-tag">Atividade</span>
+              <h2>Resumo da IA</h2>
+            </div>
+          </div>
+
+          <div class="activity-grid">
+
+            <div class="activity-card">
+              <div class="activity-icon green"></div>
+              <h3>Umidade Ideal</h3>
+              <p>Solo em boas condições para plantio.</p>
+            </div>
+
+            <div class="activity-card">
+              <div class="activity-icon yellow"></div>
+              <h3>Chuva Moderada</h3>
+              <p>Possibilidade de chuva nas próximas 24h.</p>
+            </div>
+
+            <div class="activity-card">
+              <div class="activity-icon red"></div>
+              <h3>Risco Climático</h3>
+              <p>Temperatura elevada detectada.</p>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- CONFIGURAÇÕES -->
+        <section class="content-card">
+
+          <div class="card-header">
+            <div>
+              <span class="section-tag">Preferências</span>
+              <h2>Configurações</h2>
+            </div>
+          </div>
+
+          <div class="settings-list">
+
+            <div class="setting-item">
+              <div>
+                <h4>Receber alertas climáticos</h4>
+                <p>Notificações em tempo real da IA</p>
+              </div>
+
+              <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+              <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+              </label>
+              <!-- FAZENDAS -->
+<section class="content-card">
+
+  <div class="card-header">
+    <div>
+      <span class="section-tag">Propriedades</span>
+      <h2>Minhas Fazendas</h2>
+    </div>
+
+    <button class="btn btn-primary" id="addFarmBtn">
+      + Nova Fazenda
+    </button>
+  </div>
+
+  <!-- FORM -->
+  <div class="farm-form" id="farmForm">
+
+    <div class="form-grid">
+
+      <div class="input-group">
+        <label>Nome da Fazenda</label>
+        <input type="text" id="farmName" placeholder="Ex: Fazenda Boa Vista">
+      </div>
+
+      <div class="input-group">
+        <label>Localização</label>
+        <input type="text" id="farmLocation" placeholder="Ex: Tianguá - CE">
+      </div>
+
+      <div class="input-group">
+        <label>Tamanho</label>
+        <input type="text" id="farmSize" placeholder="Ex: 120 hectares">
+      </div>
+
+      <div class="input-group">
+        <label>Cultura Principal</label>
+        <input type="text" id="farmCrop" placeholder="Ex: Milho">
+      </div>
+
+    </div>
+
+    <button class="btn btn-primary add-farm-button" id="saveFarm">
+      Cadastrar Fazenda
+    </button>
+
+  </div>
+
+  <!-- LISTA -->
+  <div class="farms-grid" id="farmsGrid">
+
+    <div class="farm-card">
+
+      <div class="farm-top">
+        <div class="farm-status"></div>
+        <span>Monitoramento ativo</span>
+      </div>
+
+      <h3>Fazenda Boa Vista</h3>
+
+      <div class="farm-info">
+        <p>📍 Tianguá - CE</p>
+        <p>🌱 Milho</p>
+        <p>📏 120 hectares</p>
+      </div>
+
+      <button class="farm-btn">
+        Gerenciar
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+            </div>
+
+          </div>
+
+        </section>
+
+      </main>
+
+    </div>
+
+  </section>
+
+  
+<script src="/Front_end/perfil/perfil.js"></script>
+</body>
+</html>

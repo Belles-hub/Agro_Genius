@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AgroGenius IA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/Chat IA/chat_ia.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <nav class="navbar container">
+
+      <a href="#" class="logo">
+        <img src="/Front_end/IMGs/logoPNG.png" class="logo-icon">
+      </a>
+
+      <div class="nav-actions">
+        <a href="#" class="nav-link">Dashboard</a>
+        <a href="/Front_end/landing page/index.html" class="btn-nav">Sair</a>
+      </div>
+
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main class="chat-page">
+
+    <div class="container chat-layout">
+
+      <!-- LEFT -->
+      <section class="chat-section">
+
+        <div class="chat-top">
+
+          <div>
+            <span class="tag">IA AGRÍCOLA</span>
+
+            <h1>Converse com a Chico byte</h1>
+
+            <p>
+              Tire dúvidas sobre clima, solo, plantio, irrigação
+              e receba recomendações inteligentes para sua lavoura.
+            </p>
+          </div>
+
+          <div class="online-status">
+            <span class="pulse"></span>
+            IA Online
+          </div>
+
+        </div>
+
+        <!-- CHAT -->
+        <div class="chat-box" id="chatBox">
+
+          <div class="message ia">
+            <div class="message-avatar">IA</div>
+
+            <div class="message-content">
+              Olá! 👋<br><br>
+              Sou o Chico byte da AgroGenius.<br>
+              Posso ajudar você com análises climáticas,
+              irrigação, solo, pragas e recomendações agrícolas.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- INPUT -->
+        <form class="chat-input-area" id="chatForm">
+
+          <input
+            type="text"
+            id="userInput"
+            placeholder="Digite sua pergunta..."
+            autocomplete="off"
+          >
+
+          <button type="submit">
+            Enviar
+          </button>
+
+        </form>
+
+      </section>
+
+      <!-- RIGHT -->
+      <aside class="side-panel">
+
+        <!-- CARD 1 -->
+        <div class="info-card">
+
+          <span class="card-tag">
+            Monitoramento
+          </span>
+
+          <h3>Status da Fazenda</h3>
+
+          <div class="status-grid">
+
+            <div class="status-item">
+              <span>Umidade</span>
+              <strong>74%</strong>
+            </div>
+
+            <div class="status-item">
+              <span>Temperatura</span>
+              <strong>29°C</strong>
+            </div>
+
+            <div class="status-item">
+              <span>Clima</span>
+              <strong>Estável</strong>
+            </div>
+
+            <div class="status-item">
+              <span>Solo</span>
+              <strong>Ideal</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="info-card">
+
+          <span class="card-tag">
+            Sugestões
+          </span>
+
+          <h3>Perguntas rápidas</h3>
+
+          <div class="quick-actions">
+
+            <button class="quick-btn">
+              Melhor horário para irrigar?
+            </button>
+
+            <button class="quick-btn">
+              Vai chover hoje?
+            </button>
+
+            <button class="quick-btn">
+              Como melhorar o solo?
+            </button>
+
+            <button class="quick-btn">
+              Quais as possiveis mudanças de temperatura?
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="info-card green-card">
+
+          <h3>
+            Tecnologia Inteligente
+          </h3>
+
+          <p>
+            A Agro IA utiliza dados climáticos, sensores
+            e inteligência artificial para auxiliar
+            produtores rurais em tempo real.
+          </p>
+
+        </div>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+  <script src="/Chat IA/chat_ia.js"></script>
+</body>
+</html>

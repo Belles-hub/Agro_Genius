@@ -1,0 +1,7 @@
+back_end/.env
+back_end/chave.json
+back_end/.venv/
+.venv/
+__pycache__/
+*.pyc
+chatbot
