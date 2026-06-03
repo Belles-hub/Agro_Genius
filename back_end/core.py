@@ -112,6 +112,19 @@ def analisar_condicoes_agricolas(temp, umidade, chuva_24h, cultivo):
 # ── Função principal ─────────────────────────────────────
 def gerar_resposta(nome, email, cultivo, cidade, estado, pergunta_usuario=""):
 
+    if not cultivo or cultivo == "não informado":
+        cultivo = "não informado"
+
+    if not cidade or cidade == "não informada":
+        cidade = "não informada"
+
+    if not estado or estado == "não informado":
+        estado = "não informado"
+
+    if cidade == "não informada" or estado == "não informado":
+        return "Para usar os dados climáticos reais, preencha cidade e estado no perfil. O cultivo não é obrigatório."
+    
+    
     # ── Dicionário de estados ──
     estados_sigla = {
         "acre": "AC", "alagoas": "AL", "amapá": "AP", "amazonas": "AM",
@@ -279,7 +292,7 @@ def gerar_resposta(nome, email, cultivo, cidade, estado, pergunta_usuario=""):
 
     prompt = f"""
         Você é um assistente agrícola especializado na agricultura brasileira responda apenas o que pergutarem e seja direto e objetivo e curto e não diga os dados da região , se apresente somente uma vez durante o inicio da conversa se o agricultor não tiver pedido diretamente como clima responde a pergunta!. Seu nome é Chico byte.
-        e responda todas as perguntas do agricultor TODAS AS PERGUNTAS
+        e responda todas as perguntas do agricultor TODAS AS PERGUNTAS ,  O CULTIVO NÃO E OBRIGADO NO PERFIL , ENTÃO INFORME AS INFORMAÇOES SEM A NECESSIDADE DO CULTIVO .
 
         pergunta do agricultor:
         {pergunta_usuario}
@@ -321,7 +334,10 @@ def gerar_resposta(nome, email, cultivo, cidade, estado, pergunta_usuario=""):
         Use os dados reais acima.
         Não invente números.
         Não recomende agrotóxicos.
-        resonda a pergunta do agricultor totalmente baseada onde ele mora o clima dessa região , e o cultivo dele. 
+        resonda a pergunta do agricultor totalmente baseada onde ele mora o clima dessa região e o cultivo. O cultivo não é obrigatório.
+        Se o usuário não informar um cultivo específico, responda de forma geral considerando a cidade e o estado dele.
+        Se a pergunta depender muito do cultivo, peça essa informação de forma natural, mas sem bloquear o chat.
+ 
         responda qualquer pergunta seja sobre solo ou sobre clima cultivo , como evitar agrotóxicos e de passo a passo de como fazer cada coisa e seja direto e responda de forma
         Organize a resposta em parágrafos curtos.
 

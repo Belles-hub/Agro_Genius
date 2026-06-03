@@ -17,10 +17,10 @@
   <header class="header">
     <nav class="navbar container">
 
-      <a href="/Front_end/landing page/index.html" class="logo">
+      <a href="../landing_page/index.html" class="logo">
         <img src="/Front_end/IMGs/logoPNG.png" alt="Logo" class="logo-icon">
       </a>
-      <a href="/Front_end/landing page/index.html">
+      <a href="/Front_end/landing_page/index.html">
       <div class="nav-actions">
         <button class="btn btn-outline">Voltar</button>
       </div>
@@ -41,11 +41,30 @@
         <div class="profile-card">
 
           <div class="profile-photo-wrapper">
-            <img src="/Front_end/IMGs/Dog farmer.jpeg" alt="Usuário" class="profile-photo">
-            <button class="edit-photo">+</button>
-          </div>
+        <img src="../IMGs/Dog farmer.jpeg" alt="Usuário" class="profile-photo" id="fotoPerfil">
+        <input type="file" id="inputFoto" accept="image/*" style="display: none;">
+        <button type="button" class="edit-photo" id="btnFoto">+</button>
+      </div>
 
-          <h2>João Pedro</h2>
+      <script>
+        const btnFoto = document.querySelector("#btnFoto");
+        const inputFoto = document.querySelector("#inputFoto");
+        const fotoPerfil = document.querySelector("#fotoPerfil");
+
+        btnFoto.addEventListener("click", () => {
+          inputFoto.click();
+        });
+
+        inputFoto.addEventListener("change", () => {
+          const arquivo = inputFoto.files[0];
+
+          if (arquivo) {
+            const urlImagem = URL.createObjectURL(arquivo);
+            fotoPerfil.src = urlImagem;
+          }
+        });
+        </script>
+          <h2 id="profileName">Carregando...</h2> 
           <p class="profile-role">Agricultor Inteligente</p>
 
           <div class="profile-badge">
@@ -83,35 +102,32 @@
               <h2>Informações da Conta</h2>
             </div>
 
-            <button class="btn btn-primary">
+            <button class="btn btn-primary" id="saveProfile">
               Salvar
             </button>
           </div>
 
           <div class="form-grid">
 
-            <div class="input-group">
-              <label>Nome completo</label>
-              <input type="text" placeholder="João Pedro">
-            </div>
+                    <div class="input-group">
+          <label for="profileNome">Nome completo</label>
+          <input id="profileNome" type="text" placeholder="Nome completo">
+        </div>
 
-            <div class="input-group">
-              <label>Email</label>
-              <input type="email" placeholder="Email">
-            </div>
+        <div class="input-group">
+          <label for="profileEmail">Email</label>
+          <input id="profileEmail" type="email" placeholder="Email" readonly>
+        </div>
 
-            <div class="input-group">
-              <label>Telefone</label>
-              <input type="text" placeholder="(88) 99999-9999">
-            </div>
+        <div class="input-group">
+          <label for="profileTelefone">Telefone</label>
+          <input id="profileTelefone" type="text" placeholder="(88) 99999-9999">
+        </div>
 
-            <div class="input-group">
-              <label>Cidade</label>
-              <input type="text" placeholder="Tianguá - CE">
-            </div>
-
-          </div>
-
+        <div class="input-group">
+          <label for="profileCidade">Cidade</label>
+          <input id="profileCidade" type="text" placeholder="Ex: Tianguá - CE">
+        </div>
         </section>
 
         <!-- CARD ATIVIDADE -->
@@ -171,11 +187,7 @@
                 <span class="slider"></span>
               </label>
             </div>
-
-              <label class="switch">
-                <input type="checkbox" checked>
-                <span class="slider"></span>
-              </label>
+            
               <!-- FAZENDAS -->
 <section class="content-card">
 
@@ -263,6 +275,6 @@
   </section>
 
   
-<script src="/Front_end/perfil/perfil.js"></script>
+<script type="module" src="./perfil.js"></script>
 </body>
 </html>

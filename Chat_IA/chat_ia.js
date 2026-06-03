@@ -1,8 +1,24 @@
+
+import { auth } from "../Front_end/firebase-config.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
 document.addEventListener("DOMContentLoaded", () => {
 
   const form = document.getElementById("chatForm");
   const input = document.getElementById("userInput");
   const chatBox = document.getElementById("chatBox");
+
+  let usuarioLogado = null;
+
+  onAuthStateChanged(auth, (usuario) => {
+    usuarioLogado = usuario;
+
+    if(!usuarioLogado){
+      console.log("Nenhum usuário logado.");
+    }else{
+      console.log("Usuário logado:", usuarioLogado.email);
+    }
+  });
 
   if(!form || !input || !chatBox){
     console.log("Erro: elementos do chat não encontrados.");
@@ -16,6 +32,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if(text === "") return;
 
+    if(!usuarioLogado){
+      alert("Você precisa estar logado para usar o Chico Byte.");
+      return;
+    }
+
     addMessage(text, "user");
 
     input.value = "";
@@ -24,10 +45,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try{
 
+      const token = await usuarioLogado.getIdToken();
+
       const resposta = await fetch("http://127.0.0.1:5000/chat", {
         method:"POST",
         headers:{
-          "Content-Type":"application/json"
+          "Content-Type":"application/json",
+          "Authorization": `Bearer ${token}`
         },
         body:JSON.stringify({
           mensagem:text
@@ -41,13 +65,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const conteudoIA = ultimaIA.querySelector(".message-content");
 
-      if(!resposta.ok){
-        conteudoIA.textContent =
-          dados.erro || "❌ Erro ao processar a resposta da IA.";
+          if(!resposta.ok){
+      conteudoIA.textContent =
+        dados.detalhes || dados.erro || "❌ Erro ao processar a resposta da IA.";
 
-        return;
-      }
+      console.log("Erro vindo do Flask:", dados);
 
+      return;
+    }
       if(dados.erro){
         conteudoIA.textContent = dados.erro;
         return;
@@ -95,16 +120,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const quickButtons = document.querySelectorAll(".quick-btn");
 
-  quickButtons.forEach(button => {
+quickButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    input.value = button.innerText;
+    input.focus();
 
-    button.addEventListener("click", () => {
-
-      input.value = button.innerText;
-
-      input.focus();
-
-    });
-
+    form.dispatchEvent(new Event("submit", {
+      bubbles: true,
+      cancelable: true
+    }));
   });
-
+});
 });

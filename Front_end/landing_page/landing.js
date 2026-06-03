@@ -43,8 +43,8 @@
     });
     
 document.addEventListener("DOMContentLoaded", () => {
-  configurarDoisCliques("acc-umidade", "../informaçoes page/umidade.html");
-  configurarDoisCliques("acc-historico", "../Historico page/historico.html");
+  configurarDoisCliques("acc-umidade", "../informaçoes_page/umidade.html");
+  configurarDoisCliques("acc-historico", "../Historico_page/historico.html");
   configurarDoisCliques("acc-duvidas", "../QuadroDuvidasPage/duvidas.html");
   configurarDoisCliques("acc-whatsapp", "../WhatsAppPage/whatsapp.html");
 });

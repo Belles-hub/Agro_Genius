@@ -1,8 +1,7 @@
-flask
+Flask
 flask-cors
 requests
-firebase-admin
-geopy
-groq
 python-dotenv
-gunicorn
+twilio
+groq
+firebase-admin
