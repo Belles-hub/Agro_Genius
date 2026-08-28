@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const token = await usuarioLogado.getIdToken();
 
-      const resposta = await fetch("http://127.0.0.1:5000/chat", {
+      const resposta = await fetch(`${window.AGROGENIUS_API_BASE}/chat`, {
         method:"POST",
         headers:{
           "Content-Type":"application/json",
@@ -58,14 +58,16 @@ document.addEventListener("DOMContentLoaded", () => {
         })
       });
 
-      const dados = await resposta.json();
+      const dados = await resposta.json().catch(() => ({}));
 
       const mensagensIA = document.querySelectorAll(".message.ia");
       const ultimaIA = mensagensIA[mensagensIA.length - 1];
 
-      const conteudoIA = ultimaIA.querySelector(".message-content");
+        const conteudoIA = ultimaIA?.querySelector(".message-content");
 
-          if(!resposta.ok){
+        if (!conteudoIA) return;
+
+        if(!resposta.ok){
       conteudoIA.textContent =
         dados.detalhes || dados.erro || "❌ Erro ao processar a resposta da IA.";
 
