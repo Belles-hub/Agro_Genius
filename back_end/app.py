@@ -389,7 +389,9 @@ def market_listings():
             rows = connection.execute("SELECT * FROM market_listings WHERE owner_uid=? ORDER BY criado_em DESC", (uid,)).fetchall()
         else:
             rows = connection.execute("""
-                SELECT l.*, p.nome AS vendedor_nome, p.telefone AS vendedor_telefone, p.contato_publico
+                SELECT l.*, p.nome AS vendedor_nome,
+                       CASE WHEN p.contato_publico = 1 THEN p.telefone ELSE NULL END AS vendedor_telefone,
+                       p.contato_publico
                 FROM market_listings l LEFT JOIN market_profiles p ON p.uid=l.owner_uid
                 WHERE l.owner_uid != ? AND l.status='ativo' ORDER BY l.criado_em DESC LIMIT 100
             """, (uid,)).fetchall()
@@ -486,7 +488,7 @@ def buscar_usuario_por_telefone(telefone):
 
 @app.route("/chat", methods=["POST"])
 def chat():
-    dados = request.get_json()
+    dados = request.get_json(silent=True) or {}
 
     mensagem = dados.get("mensagem")
 
@@ -601,7 +603,7 @@ def verificar_webhook():
 # Recebe mensagem do WhatsApp
 @app.route("/webhook", methods=["POST"])
 def receber_whatsapp():
-    dados = request.get_json()
+    dados = request.get_json(silent=True) or {}
 
     try:
         value = dados["entry"][0]["changes"][0]["value"]
