@@ -1,7 +1,30 @@
-back_end/.env
-back_end/chave.json
-back_end/.venv/
+# Segredos e credenciais
+.env
+*.env
+!.env.example
+chave.json
+**/chave.json
+*firebase-adminsdk*.json
+
+# Python
 .venv/
+venv/
 __pycache__/
 *.pyc
+
+# Bancos locais
+*.db
+*.sqlite
+*.sqlite3
+
+# Editor / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Scripts locais com chaves
 chatbot
+
+# Cache de precos gerado em runtime
+cache_precos/

@@ -57,6 +57,24 @@ Além disso, o projeto também possui uma interface web com páginas de cadastro
 - APIs climáticas externas
 - Meta WhatsApp Cloud API
 
+## Como executar localmente
+
+1. Entre em `back_end` e copie `.env.example` para `.env`, preenchendo as chaves (OpenWeather, Groq, etc.).
+2. Coloque o JSON da conta de serviço do Firebase em `back_end/chave.json` (não é versionado).
+3. Execute `back_end/iniciar_backend.bat` (Windows) ou:
+
+```bash
+cd back_end
+pip install -r requirements.txt
+python app.py
+```
+
+O backend sobe em `http://localhost:5000`. As páginas ficam em `Front_end/`.
+
+O deploy do backend no Render está descrito em `render.yaml`; as variáveis marcadas com `sync: false` devem ser preenchidas no painel do Render.
+
+> Nunca envie `.env` ou `chave.json` ao GitHub.
+
 ### Autores e Contribuiçoes 
 
 -Izabelle Ximenes (Back_end)                                                              

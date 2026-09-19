@@ -3,7 +3,7 @@ import sys
 import sqlite3
 from contextlib import contextmanager
 from datetime import datetime
-import mysql.connector
+
 import requests
 from flask import Flask, request, jsonify
 from flask_cors import CORS
@@ -54,13 +54,16 @@ app = Flask(__name__)
 CORS(app)
 
 # Banco local persistente: o arquivo é criado automaticamente no HD externo.
-MARKET_DB_PATH = os.getenv("AGROGENIUS_DB_PATH", r"E:\AgroGenius\agrogenius.db")
+MARKET_DB_PATH = os.getenv("AGROGENIUS_DB_PATH", os.path.join(BASE_DIR, "agrogenius.db"))
 MYSQL_HOST = os.getenv("MYSQL_HOST", "localhost")
 MYSQL_PORT = int(os.getenv("MYSQL_PORT", "3306"))
 MYSQL_USER = os.getenv("MYSQL_USER", "root")
 MYSQL_PASSWORD = os.getenv("MYSQL_PASSWORD", "root")
 MYSQL_DATABASE = os.getenv("MYSQL_DATABASE", "agro_genius")
-USE_MYSQL = os.getenv("MARKET_DATABASE", "mysql").lower() == "mysql"
+USE_MYSQL = os.getenv("MARKET_DATABASE", "sqlite").lower() == "mysql"
+
+if USE_MYSQL:
+    import mysql.connector
 
 
 class MySQLConnection:
@@ -317,7 +320,7 @@ def delete_market_profile():
     try:
         db_firestore.collection("usuarios").document(uid).delete()
         firebase_auth.delete_user(uid)
-    except Exception as exc:
+    except Exception:
         app.logger.exception("Falha ao remover identidade Firebase")
         return jsonify({"erro": "Os dados locais foram removidos, mas não foi possível apagar a conta Firebase."}), 502
     return "", 204

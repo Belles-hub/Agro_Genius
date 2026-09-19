@@ -2,22 +2,21 @@ services:
   - type: web
     name: AgroGenius
     runtime: python
+    plan: starter
+    disk:
+      name: agrogenius-data
+      mountPath: /var/data
+      sizeGB: 1
     rootDir: back_end
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn --bind 0.0.0.0:$PORT app:app
     envVars:
       - key: MARKET_DATABASE
-        value: mysql
+        value: sqlite
+      - key: AGROGENIUS_DB_PATH
+        value: /var/data/agrogenius.db
       - key: MYSQL_PORT
         value: "3306"
-      - key: MYSQL_HOST
-        sync: false
-      - key: MYSQL_USER
-        sync: false
-      - key: MYSQL_PASSWORD
-        sync: false
-      - key: MYSQL_DATABASE
-        value: agro_genius
       - key: FIREBASE_CREDENTIALS_PATH
         value: /etc/secrets/chave.json
       - key: OPENWEATHER_KEY
@@ -35,4 +34,12 @@ services:
       - key: EVOLUTION_API_KEY
         sync: false
       - key: EVOLUTION_INSTANCE
+        sync: false
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: VERIFY_TOKEN
+        sync: false
+      - key: CHAVE_DEMO
         sync: false

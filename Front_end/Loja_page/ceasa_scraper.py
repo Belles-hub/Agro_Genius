@@ -195,13 +195,16 @@ def _ler_cache(source_key: str):
     if time.time() - coletado_em_ts > CACHE_TTL_SECONDS:
         return None
 
-    return dados.get("itens", [])
+    return dados.get("itens") or None
 
 
 def _salvar_cache(source_key: str, itens: list[dict]):
     """
     Salva os dados coletados em cache.
     """
+
+    if not itens:
+        return
 
     path = _cache_path(source_key)
 
